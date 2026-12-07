@@ -203,6 +203,30 @@ Also: delete the robot's key (step 6), delete `github-deployer-key.json` from yo
 **Check:** next day, Billing → Reports should show the daily cost near zero.
 
 ---
+## GCP Resource Cleanup
+
+This repository includes a `cleanup.sh` script to remove Google Cloud resources provisioned for the Meridian AI deployment.
+
+### Resources Cleaned Up
+
+The script attempts to delete:
+
+- Cloud Run service (`meridian-ai-cloud-run`)
+- Vertex AI Vector Search endpoint and deployed index
+- Vertex AI Vector Search index
+- GCS vector staging bucket
+- Secret Manager secret (`GOOGLE_API_KEY`)
+- Container Registry Docker image
+
+### Usage
+
+Run the script from Google Cloud Shell:
+
+```bash
+chmod +x cleanup.sh
+./cleanup.sh
+```
+---
 
 ## If something goes wrong
 
